@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+
+}
+.headerContainer{
+  background-color: #d7d7d700;
+ padding: 15px;
+  display: flex;
+  border-bottom: 1px solid #c2c2c2;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+  
+}
+.headerContainer a{
+  text-decoration: none;
+  
+}
+.saleMenu{
+  display: flex;
+  flex-direction: row;
+  margin-left: 10px;
+  justify-content: space-evenly;
+
+}
+.loginSignUp{
+  display: flex;
+  flex-direction: row;
+  margin-right: 10px;
+  justify-content: space-evenly;
+
+}
+.sale{
+  
+  font-size: 18pt;
+  font-family: Arial;
+   margin-left: 23px;
+
+
+}
+.sale a{
+  color: crimson;
+}
+.menu{
+ 
+  font-size: 20pt;
+
+ 
+  padding: 5px;
+  border-radius: 5px;
+  margin-top: 12px;
+
+
+}
+.menu a{
+  color: black;
+}
+.menu:hover a{
+  color: white;
+  background-color: crimson;
+  padding:5px;
+  border-radius: 5px;
+
+}
+
+/**************** menu button *************/
+ /* The sidepanel menu */
+ .sidepanel {
+  height : 100% ; /* Specify a height */
+  width : 0 ; /* 0 width - change this with
+  JavaScript */
+  position : fixed ; /* Stay in place */
+  z-index : 1 ; /* Stay on top */
+  top : 10% ;
+  left: 0 ;
+  background-color : rgb(196, 199, 202); /* Black*/
+  overflow-x : hidden ; /* Disable horizontal
+  scroll */
+  padding-top : 60px ; /* Place content 60px
+  from the top */
+  transition : 0.5s ; /* 0.5 second transition
+  effect to slide in the sidepanel */
+  font-family: Arial;
+  }
+  /* The sidepanel links */
+  .sidepanel a {
+  padding : 8px 8px 8px 32px ;
+  text-decoration : none ;
+  font-size : 18px ;
+  color : #131212;
+  display : block ;
+  transition : 0.3s ;
+  font-family: Arial;
+  }
+  /* When you mouse over the navigation links,
+  change their color */
+  .sidepanel a:hover {
+  color :  rgb(61, 95, 126);;
+  display: block;
+  background-color: #f2f2f2;
+  }
+  /* Position and style the close button (top
+  right corner) */
+  .sidepanel .closebtn {
+  position : absolute ;
+  top : 0 ;
+  right : 25px ;
+  font-size : 36px ;
+  margin-left : 50px ;
+  cursor: pointer;
+  color: white;
+  }
+  .closebtn:hover{
+    background-color: #555;
+    padding: 3px;
+
+  }
+  /* Style the button that is used to open the
+  sidepanel */
+  .openbtn {
+  font-size : 25px ;
+  cursor : pointer ;
+  background-color : rgb(155, 14, 14);
+  color : white ;
+  padding : 5px 10px ;
+  border : none ;
+ 
+  border-radius: 6px;
+  
+  
+  }
+  .openbtn:hover {
+  background-color : #f2f2f2;
+  color: rgba(31, 28, 29, 0.993) ;
+  
+  
+  } 

@@ -1,0 +1,269 @@
+
+import React, {useEffect,useState} from 'react';
+import axios from 'axios';
+
+import Header from './Header';
+
+import { useParams } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import WindowTracker from './WindowTracker';
+
+
+const UserProfile = (props) => {
+  const [isuser, setuser] = useState([]);
+  const [isloaduser, setloaduser] = useState(false);
+  const [islogedin, setIslogedin]=useState(false)
+  let params = useParams();
+  let navigate = useNavigate();
+  const userzMail= props.uMail;
+
+  useEffect(()=>{
+    window.scrollTo(0, 0);
+    edituserlist(params.ids);
+  }, []); 
+
+  
+  const edituserlist = async (ids) => {
+    try {
+      axios.post(`http://localhost/saleAppPhp/saLoadProfile.php`, { 
+        userids: userzMail,
+      })
+      .then(res => {
+        console.log(res.data.userlist.userdata)
+        setuser(res.data.userlist.userdata);
+        setloaduser(true);
+        setIslogedin(true)
+      })
+    } catch (error) { throw error;}    
+  }
+
+  return (
+<div>
+    <Header  />
+    <div style={styles.cardsContainer}>
+{
+  isuser.map((items,index)=>(
+    <div key={items.cardid} style={styles.EachUserCardContainer}> 
+    
+    <span style={styles.pixNameThreeDot}>
+    <span style={styles.pixName}>
+    <span style={styles.Userpix}>
+    <img src={`../imgF/${items.propicture}`} alt='profile_pix'
+                 style={styles.UserProfilePix}
+                />
+    </span>
+    <span style={styles.UserNameLocation}> {items.f_name} {items.o_name} {items.s_name}<br/>
+    <i style={styles.UserLocation}> {items.street} {items.city} {items.country}</i>
+    </span>
+    
+      
+       </span>
+       <span style={styles.threeDot}>...</span>
+    </span>
+    <span style={styles.discription}>
+            <p>
+            {items.description}
+
+            
+            </p>
+        </span>
+        <span style={styles.userItem}>
+            <p>
+              
+                    <img src={`../imgF/${items.picture}`} alt='profile_pix'
+                    style={styles.UserItemPix}
+                    
+                   />
+               
+            </p>
+        </span>
+        <span  style={styles.priceLocation}>
+            
+            <span style={styles.priceStyle}>${items.price}</span>
+            {
+              islogedin ?<Link  to="/deletePost" className="btn default-btn"> 
+              <span style={styles.buy} onClick={()=>{
+                window.localStorage.setItem('deleteItemId', items.cardid)
+              }}>Delete</span>
+               </Link>: <Link  to='/login' className="btn default-btn"> 
+            <span style={styles.buy}>Contact Seller</span>
+             </Link>
+            }
+            
+            
+        </span>
+    </div>
+
+  ))
+}
+</div>
+{
+              islogedin ? < WindowTracker />: ''
+          }
+</div>
+  )
+
+
+
+  
+}
+const styles={
+  cardsContainer:{
+    width:'100%',
+    justifyContent:"space-evenly",
+    cursor:'pointer',
+    display:'flex',
+    flexDirection:'row',
+   
+    flex:1,
+    flexWrap:'wrap',
+    backgroundColor:' #f2f2f2', // #b2b3e7  #e51a4c 
+    
+  },
+  buy:{
+    backgroundColor:'blue', //#d7d7e7
+    padding:'5px',
+    borderRadius:'3px',
+    paddingLeft:'10px',
+    paddingRight:'10px',
+    color:'white'
+},
+    comment:{
+        backgroundColor:'#d7d7e7', /*#d7d7e7 */
+        padding:'5px',
+        borderRadius:'3px',
+        paddingLeft:'10px',
+        paddingRight:'10px',
+    },
+    like:{
+        backgroundColor:'#d7d7e7',
+        padding:'5px',
+        borderRadius:'3px',
+        paddingLeft:'10px',
+        paddingRight:'10px',
+
+    },
+    locationStyle:{
+        backgroundColor:'#d7d7e7',
+        padding:'5px',
+        borderRadius:'3px',
+        paddingLeft:'10px',
+        paddingRight:'10px',
+
+    },
+    priceStyle:{
+        backgroundColor:'gold', //#d7d7e7
+        padding:'5px',
+        borderRadius:'3px',
+        paddingLeft:'10px',
+        paddingRight:'10px',
+        color:' white',
+    },
+    priceLocation:{
+        backgroundColor:'#f4f4f4',
+        display:'flex',
+        justifyContent:'space-between',
+        padding:'15px',
+        marginLeft:'5px',
+        marginRight:'5px',
+        marginTop:'2px',
+
+    },
+   
+    UserItemPix:{
+        height:'240px',
+        width:'96%',
+        borderRadius:'5px',
+        margin:'5px',
+       
+       
+
+    },
+    userItem:{
+        backgroundColor:'#f2f2f2', //#f2c3c4
+        height:'250px',
+        width:'97%',
+        margin:'5px',
+        overflow:'auto',
+        overflowY:'hidden',
+       
+       
+
+    },
+    discription:{
+        backgroundColor:"#f2f2f2",
+        width:'93%',
+        height:'100px',
+        marginTop:'3px',
+        marginLeft:'5px',
+        marginRigt: '5px',
+        padding:'7px',
+        borderRadius:'6px 6px 0px 0px',
+        overflow:'auto',
+        overflowX:'hidden',
+       
+
+    },
+    UserLocation:{
+        fontSize:'11pt',
+        color:'#c4c4c4', //'#c7c7f7
+
+    },
+    UserNameLocation:{
+        marginTop:'8px',
+        color:'#000',
+        fontSize:'15pt',
+    },
+    UserProfilePix:{
+        height:'60px',
+        width:'60px',
+        borderRadius:'50%',
+        marginTop:'4px',
+        border:'1px solid #c2c2c2',
+    },
+    Userpix:{
+        marginRight:'5px',
+        marginLeft:'2px',
+
+    },
+    EachUserCardContainer:{
+      display:'flex',
+      flexDirection:'column',
+      backgroundColor:'#ffffff', //blue
+      position:'relative',
+      width:'320px',
+      height:"520px",
+      margin:'5px',
+      marginTop:'10px',
+      overflow:'auto',
+      overflowX:'hidden',
+      border:'0.5px solid #d7d7d7',
+      padding:'2px',
+      boxShadow:'3px 3px #c1c1c1'
+    },
+    pixName:{
+        backgroundColor:'#ffffff', //#f6f6e5
+        display:'flex',
+        flexDirection:'row',
+        width:'80%',
+        height:'70px',
+        margin:'2px',
+        
+    },
+    pixNameThreeDot:{
+        backgroundColor:'#ffffff', //#f3c4e5
+        width:'100%',
+        display:'flex',
+        flexDirection:'row',
+        justifyContent:'space-between',
+
+    },
+    threeDot:{
+        marginRight: '4px',
+        fontSize: '14pt',
+
+    }
+  
+}
+
+export default UserProfile
